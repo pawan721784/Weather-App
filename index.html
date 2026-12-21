@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the page scale correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <!-- Link our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Main card that holds the whole app -->
+  <main class="app">
+
+    <!-- ===== Header: title + °C / °F toggle ===== -->
+    <header class="app-header">
+      <h1>Weather</h1>
+      <!-- Clicking this button switches between Celsius and Fahrenheit -->
+      <button id="unitToggle" class="unit-toggle" title="Switch units">°C</button>
+    </header>
+
+    <!-- ===== Search form: type a city and press Enter or the button ===== -->
+    <form id="searchForm" class="search">
+      <input
+        id="cityInput"
+        type="text"
+        placeholder="Search for a city, e.g. London"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn">Search</button>
+      <!-- Uses the browser's location instead of a typed city -->
+      <button type="button" id="locationBtn" class="btn btn-icon" title="Use my location">📍</button>
+    </form>
+
+    <!-- ===== Status message: shows "Loading..." or error text ===== -->
+    <p id="status" class="status"></p>
+
+    <!-- ===== Current weather (hidden until we have data) ===== -->
+    <section id="current" class="current hidden">
+      <h2 id="place" class="place"></h2>
+      <p id="localTime" class="local-time"></p>
+
+      <div class="current-main">
+        <span id="icon" class="icon"></span>
+        <span id="temp" class="temp"></span>
+      </div>
+      <p id="description" class="description"></p>
+
+      <!-- Grid of extra details -->
+      <div class="details">
+        <div class="detail">
+          <span class="label">Feels like</span>
+          <span id="feelsLike" class="value"></span>
+        </div>
+        <div class="detail">
+          <span class="label">Humidity</span>
+          <span id="humidity" class="value"></span>
+        </div>
+        <div class="detail">
+          <span class="label">Wind</span>
+          <span id="wind" class="value"></span>
+        </div>
+        <div class="detail">
+          <span class="label">Pressure</span>
+          <span id="pressure" class="value"></span>
+        </div>
+        <div class="detail">
+          <span class="label">Sunrise</span>
+          <span id="sunrise" class="value"></span>
+        </div>
+        <div class="detail">
+          <span class="label">Sunset</span>
+          <span id="sunset" class="value"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7-day forecast (hidden until we have data) ===== -->
+    <section id="forecastSection" class="forecast-section hidden">
+      <h3>7-day forecast</h3>
+      <!-- JavaScript fills this list with one row per day -->
+      <ul id="forecast" class="forecast"></ul>
+    </section>
+
+    <footer class="credit">
+      Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+  </main>
+
+  <!-- Load our JavaScript last, so all the HTML above exists when it runs -->
+  <script src="script.js"></script>
+</body>
+</html>

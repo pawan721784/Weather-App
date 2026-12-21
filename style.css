@@ -1,0 +1,258 @@
+/* ===== Reset: remove default browser spacing and use simpler box sizing ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Page background: a sky gradient, with the app centered ===== */
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  background: linear-gradient(160deg, #4facfe 0%, #00c6fb 45%, #005bea 100%);
+  color: #1d2a3a;
+}
+
+/* Night mode: script.js adds this class when it is night at the searched place */
+body.night {
+  background: linear-gradient(160deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+}
+
+/* ===== The main app card ===== */
+.app {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Header: title on the left, unit toggle on the right ===== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 1.6rem;
+}
+
+.unit-toggle {
+  border: 2px solid #005bea;
+  background: transparent;
+  color: #005bea;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.unit-toggle:hover {
+  background: #005bea;
+  color: #fff;
+}
+
+/* ===== Search row: input grows, buttons stay their natural size ===== */
+.search {
+  display: flex;
+  gap: 8px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink on small screens */
+  padding: 10px 14px;
+  border: 1px solid #c8d3e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search input:focus {
+  border-color: #005bea;
+  box-shadow: 0 0 0 3px rgba(0, 91, 234, 0.15);
+}
+
+/* Shared button style */
+.btn {
+  border: none;
+  background: #005bea;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background: #0047b8;
+}
+
+.btn:active {
+  transform: scale(0.96); /* small "pressed" effect */
+}
+
+.btn-icon {
+  padding: 10px 12px;
+}
+
+/* ===== Status line (loading / error messages) ===== */
+.status {
+  min-height: 1.4em;
+  margin: 12px 0 4px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #4a5a6e;
+}
+
+.status.error {
+  color: #d62828;
+}
+
+/* ===== Current weather block ===== */
+.current {
+  text-align: center;
+}
+
+.place {
+  font-size: 1.4rem;
+}
+
+.local-time {
+  color: #5c6b7d;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.current-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+
+.icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.temp {
+  font-size: 3.5rem;
+  font-weight: 300;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #3a4a5e;
+  margin-bottom: 18px;
+}
+
+/* ===== Details grid: 3 columns of small info boxes ===== */
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.detail {
+  background: #eef4fb;
+  border-radius: 12px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail .label {
+  font-size: 0.75rem;
+  color: #5c6b7d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail .value {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ===== Forecast list ===== */
+.forecast-section {
+  margin-top: 22px;
+}
+
+.forecast-section h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.forecast {
+  list-style: none;
+}
+
+/* One row per day: day name | icon | min / max */
+.forecast li {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 8px 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.forecast li:last-child {
+  border-bottom: none;
+}
+
+.forecast .day {
+  font-weight: 600;
+}
+
+.forecast .day-icon {
+  font-size: 1.5rem;
+}
+
+.forecast .range {
+  text-align: right;
+}
+
+.forecast .min {
+  color: #7a8899;
+  margin-left: 8px;
+}
+
+/* ===== Footer credit ===== */
+.credit {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #7a8899;
+}
+
+.credit a {
+  color: #005bea;
+}
+
+/* ===== Helper class: hide an element ===== */
+.hidden {
+  display: none;
+}
+
+/* ===== Small phones: use 2 columns for the details grid ===== */
+@media (max-width: 380px) {
+  .details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .temp {
+    font-size: 2.8rem;
+  }
+}
